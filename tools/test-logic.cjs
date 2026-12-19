@@ -12,7 +12,7 @@ const ctx = vm.createContext({
 ctx.localStorage = new Proxy(ctx.localStorage, { ownKeys: () => Object.keys(store), getOwnPropertyDescriptor: (t, k) => k in store ? { enumerable: true, configurable: true, value: store[k] } : undefined });
 const js = f => fs.readFileSync(path.join(__dirname, '..', 'js', f), 'utf8');
 const dutch = js('dutch.js');
-vm.runInContext(js('core.js') + '\n' + dutch.slice(0, dutch.indexOf('const NL = ')) + '\nthis.T = { Stats, dayKey, dayDiff, nlNext, nlCheckNl, nlCheckEn, nlStreak, nlLev, NL_IV };', ctx);
+vm.runInContext(js('core.js') + '\n' + dutch.slice(0, dutch.indexOf('const NL = ')) + '\nthis.T = { Stats, dayKey, dayDiff, nlNext, nlCheckNl, nlStreak, nlLev, NL_IV };', ctx);
 const T = ctx.T;
 let n = 0;
 const test = (name, f) => { f(); n++; console.log('ok  ', name); };
@@ -85,15 +85,13 @@ test('Dutch answers: article, accents, case, typos', () => {
   assert.equal(T.nlCheckNl('het huis', [kaas, huis]).c, huis, 'any accepted word');
   assert.equal(T.nlCheckNl('', [kaas]).r, 'wrong');
 });
-test('English answers: to, the, alternatives, typos', () => {
-  assert.equal(T.nlCheckEn('to run', ['to run']).r, 'right');
-  assert.equal(T.nlCheckEn('run', ['to run']).r, 'right');
-  assert.equal(T.nlCheckEn('the bike', ['bicycle', 'bike']).r, 'right');
-  assert.equal(T.nlCheckEn('bycicle', ['bicycle']).r, 'wrong', 'two edits is wrong');
-  assert.equal(T.nlCheckEn('bicyle', ['bicycle']).r, 'almost');
-  assert.equal(T.nlCheckEn('to wakl', ['to walk']).r, 'almost', 'swapped letters are one slip');
-  assert.equal(T.nlCheckNl('de fiest', [{ nl: 'fiets', a: 'de' }]).r, 'almost');
-  assert.equal(T.nlCheckEn('cat', ['car']).r, 'wrong', 'short words need to be exact');
+test('typing slips: one wrong, missing or swapped letter is close', () => {
+  const fiets = { nl: 'fiets', a: 'de' }, kaas = { nl: 'kaas', a: 'de' };
+  assert.equal(T.nlCheckNl('de fiest', [fiets]).r, 'almost', 'swapped letters are one slip');
+  assert.equal(T.nlCheckNl('de fits', [fiets]).r, 'almost');
+  assert.equal(T.nlCheckNl('de fts', [fiets]).r, 'wrong', 'two slips is wrong');
+  assert.equal(T.nlCheckNl('de kas', [kaas]).r, 'almost');
+  assert.equal(T.nlCheckNl('ui', [{ nl: 'uit', a: '' }]).r, 'wrong', 'short words need to be exact');
 });
 test('streak: same day holds, next day grows, a gap resets', () => {
   let s = T.nlStreak(null, '2026-12-19'); assert.equal(s.n, 1);

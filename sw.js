@@ -1,5 +1,5 @@
 // Bump VERSION whenever any file changes so phones pick up the new copy.
-const VERSION = 'flight-mode-v3';
+const VERSION = 'flight-mode-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png',
   './css/app.css',
   ...['core', 'sudoku', 'pace', 'dodge', 'words', 'stretch', 'code', 'syntax', 'tactics', 'bugs', 'dutch', 'main'].map(f => './js/' + f + '.js'),

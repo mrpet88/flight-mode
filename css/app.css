@@ -251,3 +251,4 @@ h1,h2,h3{line-height:1.05;margin:0}
 .pc.w .ey{fill:#1e2633;stroke:none}.pc.b .ey{fill:#fff;stroke:none}
 .pc .ln{fill:none}.pc.b .ln{stroke:#fff}
 .mute{color:var(--mute);font-weight:500}
+.fc small.hint{margin:8px 0 0;font-size:15px}
