@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Flight Mode</title>
-<meta name="claude:search" content="An offline phone app for long flights with six activities: Sudoku, a running pace mental-math quiz, an arcade game where you steer a plane past storm clouds, a word scramble, JavaScript coding challenges with built-in tests, and a guided in-seat stretch routine. Blue airline-style look with an airplane window illustration. Works with no signal once installed to the home screen.">
+<meta name="claude:search" content="An offline phone app for long flights with nine activities: Sudoku, a running pace mental-math quiz, an arcade game where you steer a plane past storm clouds, a word scramble, JavaScript coding challenges with a syntax cheat sheet, chess tactics puzzles with a rating, a Java bug hunt, Dutch vocabulary flashcards with spaced repetition, and a guided in-seat stretch routine. Every game tracks sessions, bests and trends. Blue airline-style look with an airplane window illustration. Works with no signal once installed to the home screen.">
 <meta name="theme-color" content="#1f6fe0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -13,171 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Flight Mode">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>
-:root{color-scheme:light dark;--bg:#fff;--card:#eef4fc;--ink:#0f1b2d;--mute:#55617a;--sky:#1f6fe0;--skyd:#1656b9;--acc:#ffc928;--bad:#e5484d;--ok:#16915a;--line:#d3ddea;--cell:#fff;--hi:#dce9ff;--hi2:#bcd5ff}
-@media(prefers-color-scheme:dark){:root{--bg:#0c1118;--card:#151c27;--ink:#e8eef7;--mute:#9ba7b9;--sky:#1b54a8;--skyd:#143f80;--line:#2a3547;--cell:#111823;--hi:#1b2a42;--hi2:#25406b}}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
-button,a{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-h1,h2,h3{line-height:1.05;margin:0}
-.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
-[hidden]{display:none!important}
-
-/* home */
-.hero{background:var(--sky);color:#fff;padding:calc(env(safe-area-inset-top) + 28px) 0 30px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:center}
-.hero h1{font-size:clamp(38px,9vw,56px);font-weight:850;letter-spacing:-.02em}
-.hero p{margin:12px 0 0;font-size:17px;max-width:30ch;opacity:.95}
-.status{display:inline-flex;align-items:center;gap:8px;margin-top:16px!important;font-size:14px!important;background:rgba(0,0,0,.18);padding:7px 12px;border-radius:99px}
-.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#ffffff88}
-.status.ok::before{background:#5ff2a4}
-.install{margin-top:12px;display:inline-block;background:var(--acc);color:#1d1600;font-weight:700;padding:11px 18px;border-radius:12px;min-height:44px}
-.ihint{font-size:14px!important;opacity:.9}
-.window{width:100%;max-width:240px;justify-self:center;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
-.tiles{display:grid;gap:12px;padding-top:22px;padding-bottom:calc(env(safe-area-inset-bottom) + 30px);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.tile{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:18px;padding:14px;text-decoration:none;min-height:86px}
-.tile:active{transform:scale(.985)}
-.tile svg{width:58px;height:58px;border-radius:14px}
-.tile b{display:block;font-size:18px}
-.tile small{display:block;color:var(--mute);font-size:14px;line-height:1.3}
-.tile em{font-style:normal;font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
-.foot{color:var(--mute);font-size:13px;text-align:center;padding-bottom:calc(env(safe-area-inset-bottom) + 24px)}
-
-/* views */
-.view{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-.bar{background:var(--sky);color:#fff;display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 8px) 14px 10px 6px;position:sticky;top:0;z-index:5}
-.bar h2{font-size:22px;font-weight:800}
-.back{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;text-decoration:none;font-size:30px;line-height:1}
-.meta{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px}
-.body{flex:1;width:100%;max-width:560px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column;gap:14px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.btn{background:var(--card);border-radius:12px;padding:10px 14px;min-height:44px;font-weight:650}
-.btn.pri{background:var(--sky);color:#fff}
-.btn.acc{background:var(--acc);color:#1d1600}
-.btn.on{background:var(--ink);color:var(--bg)}
-.seg{display:flex;background:var(--card);border-radius:12px;padding:3px}
-.seg button{padding:8px 12px;border-radius:9px;min-height:40px;font-weight:600;font-size:15px}
-.seg button.on{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.note{color:var(--mute);font-size:14px;margin:0;text-align:center;min-height:21px}
-.card{background:var(--card);border-radius:18px;padding:20px}
-
-/* sudoku */
-.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));aspect-ratio:1;width:100%;border:2.5px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--cell)}
-.cell{display:grid;place-items:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:clamp(18px,5.6vw,28px);font-weight:500;color:var(--sky);font-variant-numeric:tabular-nums;padding:0;position:relative;aspect-ratio:1}
-@media(prefers-color-scheme:dark){.cell{color:#7fb2ff}}
-.cell.g{color:var(--ink);font-weight:700}
-.cell.br{border-right:2.5px solid var(--ink)}
-.cell.bb{border-bottom:2.5px solid var(--ink)}
-.cell.c8{border-right:0}.cell.r8{border-bottom:0}
-.cell.peer{background:var(--hi)}
-.cell.same{background:var(--hi2)}
-.cell.sel{background:var(--acc);color:#1d1600}
-.cell.err{color:var(--bad)!important}
-.cell .nt{position:absolute;inset:2px;display:grid;grid-template-columns:repeat(3,1fr);font-size:clamp(8px,2.3vw,12px);color:var(--mute);font-weight:600;line-height:1}
-.cell .nt span{display:grid;place-items:center}
-.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.pad{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
-.pad button{background:var(--card);border-radius:10px;min-height:52px;font-size:22px;font-weight:700;color:var(--sky)}
-@media(prefers-color-scheme:dark){.pad button{color:#7fb2ff}}
-.pad button:disabled{opacity:.25}
-
-/* pace */
-.hud{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--mute)}
-.hud b{color:var(--ink);font-size:20px;font-variant-numeric:tabular-nums}
-.clock{font-size:34px;font-weight:850;font-variant-numeric:tabular-nums;color:var(--ink)}
-.clock.low{color:var(--bad)}
-.timebar{height:8px;background:var(--card);border-radius:9px;overflow:hidden}
-.timebar i{display:block;height:100%;background:var(--sky);width:100%;transition:width .25s linear}
-.q{text-align:center;padding:30px 18px}
-.q small{display:block;color:var(--mute);font-size:15px;margin-bottom:6px}
-.q h3{font-size:clamp(24px,6.6vw,32px);font-weight:800}
-.q p{margin:10px 0 0;font-size:19px;font-weight:600;color:var(--sky)}
-@media(prefers-color-scheme:dark){.q p{color:#7fb2ff}}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opts button{background:var(--card);border:2px solid transparent;border-radius:16px;min-height:72px;font-size:22px;font-weight:750;font-variant-numeric:tabular-nums}
-.opts button.right{background:var(--ok);color:#fff}
-.opts button.wrong{background:var(--bad);color:#fff}
-.intro{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
-.intro h3{font-size:28px}
-.intro p{margin:0;color:var(--mute);max-width:36ch}
-.bignum{font-size:64px;font-weight:850;line-height:1;color:var(--sky)}
-
-/* dodge */
-#dodge .stage{flex:1;position:relative;overflow:hidden}
-#dg-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
-.over{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,20,45,.45);color:#fff;text-align:center;padding:20px}
-.over div{display:flex;flex-direction:column;gap:12px;align-items:center;max-width:320px}
-.over h3{font-size:34px;font-weight:850}
-.over p{margin:0;opacity:.92}
-
-/* words */
-.slots,.pool{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
-.slots{min-height:58px}
-.slot,.tl{width:clamp(36px,10vw,50px);height:clamp(44px,12vw,58px);border-radius:11px;display:grid;place-items:center;font-size:clamp(20px,6vw,28px);font-weight:800}
-.slot{background:var(--card);border-bottom:3px solid var(--line)}
-.slot.f{background:var(--hi2);border-color:var(--sky)}
-.tl{background:var(--sky);color:#fff;box-shadow:0 3px 0 var(--skyd)}
-.tl.used{opacity:.18;box-shadow:none}
-.slots.win .slot{background:var(--ok);color:#fff;border-color:var(--ok)}
-.slots.shake{animation:sh .35s}
-@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.cat{text-align:center;color:var(--mute);font-size:15px;margin:0}
-.cat b{color:var(--ink)}
-.reveal{text-align:center;font-weight:700;font-size:18px;min-height:27px;margin:0}
-
-/* stretch */
-.ring{position:relative;width:min(70vw,250px);aspect-ratio:1;margin:0 auto}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring .n{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(48px,15vw,64px);font-weight:850;font-variant-numeric:tabular-nums}
-.mv{text-align:center}
-.mv small{color:var(--mute);font-size:14px}
-.mv h3{font-size:28px;margin-top:4px}
-.mv p{margin:10px auto 0;max-width:36ch;color:var(--mute)}
-.ctrl{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px}
-.list{list-style:none;padding:0;margin:0;display:grid;gap:4px}
-.list button{width:100%;display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;text-align:left;min-height:44px;font-size:15px}
-.list button span:last-child{color:var(--mute);font-variant-numeric:tabular-nums}
-.list button.cur{background:var(--hi2);font-weight:700}
-.list button.done{color:var(--mute)}
-/* code */
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.prog{display:grid;gap:8px}
-.prog p{margin:0;font-weight:700}
-.lvh{font-size:15px;color:var(--mute);margin:8px 0 0;font-weight:700}
-.chs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.chs a{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:10px 14px;text-decoration:none;min-height:58px}
-.chs b{display:block;font-size:16px;line-height:1.3}
-.chs small{color:var(--mute);font-size:13px}
-.dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
-.chs a.ok .dot{border-color:var(--ok);background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat}
-.lvchip{margin:0;color:var(--mute);font-size:14px;font-weight:600}
-.desc{margin:0}
-.desc code,.res code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
-.desc code{background:var(--card);padding:1px 5px;border-radius:5px}
-.ex{display:grid;gap:6px}
-.ex code{display:block;background:var(--card);padding:8px 10px;border-radius:9px;overflow-x:auto;white-space:pre;font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-#ce-src{width:100%;min-height:240px;resize:vertical;border:0;border-radius:14px;padding:14px;background:#0f1720;color:#e6edf3;font:16px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:2;white-space:pre;overflow:auto;caret-color:var(--acc)}
-.keys{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-.keys button{flex:none;min-width:44px;height:44px;padding:0 10px;border-radius:10px;background:var(--card);font:600 16px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.ce-tools{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:8px}
-.hint{margin:0;background:var(--hi);border-radius:12px;padding:12px 14px}
-.sum{font-weight:800;font-size:18px;margin:0}
-.sum.pass{color:var(--ok)}.sum.fail{color:var(--bad)}
-.res{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-.res li{background:var(--card);border-radius:10px;padding:10px 12px;border-left:4px solid var(--ok);display:grid;gap:3px;font-size:14px;overflow-wrap:anywhere}
-.res li.fail{border-color:var(--bad)}
-.err-box{background:#fde8e8;color:#8a1c1c;border-radius:10px;padding:10px 12px;font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-@media(prefers-color-scheme:dark){.err-box{background:#3a1416;color:#ffb8b8}}
-.lbl{margin:0;font-weight:700;font-size:14px;color:var(--mute)}
-.logs,.sol{background:#0f1720;color:#cfd8e3;border-radius:10px;padding:10px 12px;font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:260px;overflow:auto;margin:0;white-space:pre}
-.logs{white-space:pre-wrap}
-#ce-out{display:grid;gap:10px}
-#ce-out .btn{text-align:center;text-decoration:none;display:block}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="css/app.css">
 </head>
 <body>
 
@@ -186,7 +22,7 @@ h1,h2,h3{line-height:1.05;margin:0}
     <div class="wrap">
       <div>
         <h1>Flight Mode</h1>
-        <p>Six things to do at 35,000 feet. No signal needed.</p>
+        <p>Nine things to do at 35,000 feet. No signal needed.</p>
         <p id="status" class="status">Checking offline mode</p>
         <div id="inst"></div>
       </div>
@@ -240,14 +76,33 @@ h1,h2,h3{line-height:1.05;margin:0}
       <svg viewBox="0 0 58 58" aria-hidden="true"><rect width="58" height="58" fill="#0f1b2d"/><path d="M22 17 C16 17 17 25 17 27 C17 29 13 29 13 29 C13 29 17 29 17 31 C17 33 16 41 22 41 M36 17 C42 17 41 25 41 27 C41 29 45 29 45 29 C45 29 41 29 41 31 C41 33 42 41 36 41" fill="none" stroke="#ffc928" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="29" r="2.6" fill="#fff"/></svg>
       <span><b>Code challenges</b><small>32 JavaScript puzzles with tests</small></span><em id="b-code"></em>
     </a>
+    <a class="tile" href="#chess">
+      <svg viewBox="0 0 58 58" aria-hidden="true"><rect width="58" height="58" fill="#7d9fcf"/><path d="M0 0h29v29H0zM29 29h29v29H29z" fill="#e3ecf7"/><path d="M19 47h21c0-6-2-10-4-14-1-3 0-6-2-9-2-3-5-4-8-4l-2-3-2 4c-3 2-5 5-7 10-1 2 0 3 2 3s3-1 4-2h3c-2 4-5 7-5 15z" fill="#0f1b2d" stroke="#fff" stroke-width="1.5"/></svg>
+      <span><b>Chess tactics</b><small>2,000 Lichess puzzles with a rating</small></span><em id="b-chess"></em>
+    </a>
+    <a class="tile" href="#bugs">
+      <svg viewBox="0 0 58 58" aria-hidden="true"><rect width="58" height="58" fill="#e5484d"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M17 24l-6-3M17 31h-7M17 38l-6 3M41 24l6-3M41 31h7M41 38l6 3M24 15l-3-5M34 15l3-5"/></g><ellipse cx="29" cy="32" rx="11" ry="14" fill="#fff"/><path d="M29 19v27" stroke="#e5484d" stroke-width="2.5"/><circle cx="29" cy="17" r="6" fill="#fff"/></svg>
+      <span><b>Bug hunt</b><small>Spot the bug in Java snippets</small></span><em id="b-bugs"></em>
+    </a>
+    <a class="tile" href="#dutch">
+      <svg viewBox="0 0 58 58" aria-hidden="true"><rect width="58" height="58" fill="#21468b"/><path d="M0 0h58v19H0z" fill="#ae1c28"/><path d="M0 19h58v20H0z" fill="#fff"/><rect x="12" y="13" width="34" height="32" rx="7" fill="#fff" stroke="#0f1b2d" stroke-width="2"/><text x="29" y="35" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="15" fill="#0f1b2d">NL</text></svg>
+      <span><b>Dutch flashcards</b><small>638 everyday words, spaced repetition</small></span><em id="b-dutch"></em>
+    </a>
   </main>
-  <p class="foot">Scores and puzzles are kept on this device.</p>
+  <p class="foot">Scores and progress are kept on this device.</p>
+  <div class="wrap backup">
+    <button class="btn" id="bk-copy">Copy backup</button>
+    <button class="btn" id="bk-restore">Restore backup</button>
+    <p class="note" id="bk-msg"></p>
+    <div id="bk-box" hidden><textarea id="bk-text" rows="4" spellcheck="false" aria-label="Backup text"></textarea><button class="btn pri" id="bk-apply" hidden>Restore now</button></div>
+  </div>
 </div>
 
 <!-- SUDOKU -->
 <section class="view" id="sudoku" hidden>
   <div class="bar"><a href="#" class="back" aria-label="Back">&#8249;</a><h2>Sudoku</h2><span class="meta" id="sd-time">0:00</span></div>
   <div class="body">
+    <div class="pg" id="pg-sudoku"></div>
     <div class="row">
       <div class="seg" id="sd-diff"><button data-d="easy">Easy</button><button data-d="medium">Medium</button><button data-d="hard">Hard</button></div>
       <button class="btn pri" id="sd-new">New puzzle</button>
@@ -268,6 +123,7 @@ h1,h2,h3{line-height:1.05;margin:0}
 <section class="view" id="pace" hidden>
   <div class="bar"><a href="#" class="back" aria-label="Back">&#8249;</a><h2>Pace brain</h2><span class="meta" id="pb-best"></span></div>
   <div class="body">
+    <div class="pg" id="pg-pace"></div>
     <div id="pb-intro" class="card intro">
       <h3>60 seconds. How many can you get?</h3>
       <p>Finish times, paces, miles to kilometres and treadmill speeds. Pick the closest answer. Wrong answers cost you three seconds.</p>
@@ -288,7 +144,7 @@ h1,h2,h3{line-height:1.05;margin:0}
   <div class="bar"><a href="#" class="back" aria-label="Back">&#8249;</a><h2>Storm dodger</h2><span class="meta" id="dg-score">0</span></div>
   <div class="stage">
     <canvas id="dg-cv"></canvas>
-    <div class="over" id="dg-over"><div><h3>Storm dodger</h3><p>Drag or tap left and right to steer. Avoid the storm clouds, collect stars for 25 points.</p><button class="btn acc" id="dg-go">Take off</button></div></div>
+    <div class="over" id="dg-over"><div><h3>Storm dodger</h3><p>Drag or tap left and right to steer. Avoid the storm clouds, collect stars for 25 points.</p><div class="pg dark" id="pg-dodge"></div><button class="btn acc" id="dg-go">Take off</button></div></div>
   </div>
 </section>
 
@@ -296,6 +152,7 @@ h1,h2,h3{line-height:1.05;margin:0}
 <section class="view" id="words" hidden>
   <div class="bar"><a href="#" class="back" aria-label="Back">&#8249;</a><h2>Word scramble</h2><span class="meta" id="ws-score">0</span></div>
   <div class="body">
+    <div class="pg" id="pg-words"></div>
     <p class="cat">Category: <b id="ws-cat"></b> &middot; streak <b id="ws-streak">0</b> &middot; best <b id="ws-best">0</b></p>
     <div class="slots" id="ws-slots"></div>
     <p class="reveal" id="ws-reveal"></p>
@@ -313,6 +170,7 @@ h1,h2,h3{line-height:1.05;margin:0}
 <section class="view" id="stretch" hidden>
   <div class="bar"><a href="#" class="back" aria-label="Back">&#8249;</a><h2>Seat stretch</h2><button class="meta btn" id="st-snd" style="background:rgba(0,0,0,.18);color:#fff;font-size:14px">Sound on</button></div>
   <div class="body">
+    <div class="pg" id="pg-stretch"></div>
     <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--card)" stroke-width="10"/><circle id="st-arc" cx="60" cy="60" r="52" fill="none" stroke="#7a4dd8" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div class="n" id="st-n">30</div></div>
     <div class="mv"><small id="st-step"></small><h3 id="st-name"></h3><p id="st-how"></p></div>
     <div class="ctrl"><button class="btn" id="st-prev">Back</button><button class="btn acc" id="st-go">Start</button><button class="btn" id="st-next">Next</button></div>
@@ -325,8 +183,8 @@ h1,h2,h3{line-height:1.05;margin:0}
 <section class="view" id="code" hidden>
   <div class="bar"><a href="#" class="back" id="code-back" aria-label="Back">&#8249;</a><h2 id="code-title">Code challenges</h2><span class="meta" id="code-meta"></span></div>
   <div class="body" id="cl">
-    <div class="prog"><p id="cl-prog"></p><div class="timebar"><i id="cl-bar"></i></div></div>
-    <a class="btn acc" id="cl-next" style="text-align:center;text-decoration:none">Next unsolved</a>
+    <div class="pg" id="pg-code"></div>
+    <div class="row" style="flex-wrap:nowrap"><a class="btn acc" id="cl-next" style="text-align:center;text-decoration:none;flex:1">Next unsolved</a><button class="btn" id="cl-syn">Syntax</button></div>
     <div id="cl-list"></div>
     <p class="note">Write JavaScript, tap Run tests, and get every test passing. Your code saves as you type.</p>
   </div>
@@ -338,6 +196,7 @@ h1,h2,h3{line-height:1.05;margin:0}
     <div class="keys" id="ce-keys"></div>
     <div class="ce-tools">
       <button class="btn pri" id="ce-run">Run tests</button>
+      <button class="btn" id="ce-synb">Syntax</button>
       <button class="btn" id="ce-hintb">Hint</button>
       <button class="btn" id="ce-reset">Reset</button>
       <button class="btn" id="ce-solb">Answer</button>
@@ -349,739 +208,89 @@ h1,h2,h3{line-height:1.05;margin:0}
   </div>
 </section>
 
-<script>
-{
-const $ = id => document.getElementById(id);
-const S = {
-  get(k, d) { try { const v = localStorage.getItem('fm.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('fm.' + k, JSON.stringify(v)); } catch (e) {} }
-};
-const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-const pick = a => a[Math.floor(Math.random() * a.length)];
-const fmt = s => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+<!-- CHESS -->
+<section class="view" id="chess" hidden>
+  <div class="bar"><a href="#" class="back" aria-label="Back">&#8249;</a><h2>Chess tactics</h2><span class="meta" id="cz-rt"></span></div>
+  <div class="body">
+    <div class="pg" id="pg-chess"></div>
+    <p class="cz-st" id="cz-st">Loading puzzles</p>
+    <div class="board" id="cz-board" aria-label="Chess board"></div>
+    <div class="tools" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <button class="btn" id="cz-hint">Hint</button>
+      <button class="btn" id="cz-sol">Solution</button>
+      <button class="btn pri" id="cz-next">Next</button>
+    </div>
+    <p class="note" id="cz-info"></p>
+    <div id="cz-themes"></div>
+    <p class="note">Puzzles from the <a href="https://database.lichess.org/">Lichess puzzle database</a> (CC0). Rules by chess.js (BSD licence).</p>
+  </div>
+</section>
 
-/* ---------- audio ---------- */
-let actx = null;
-function beep(f = 880, d = .15) {
-  try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    const o = actx.createOscillator(), g = actx.createGain();
-    o.frequency.value = f; o.connect(g); g.connect(actx.destination);
-    g.gain.setValueAtTime(.18, actx.currentTime); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + d);
-    o.start(); o.stop(actx.currentTime + d);
-  } catch (e) {}
-}
+<!-- BUG HUNT -->
+<section class="view" id="bugs" hidden>
+  <div class="bar"><a href="#" class="back" aria-label="Back">&#8249;</a><h2>Bug hunt</h2><span class="meta" id="bh-meta"></span></div>
+  <div class="body">
+    <div class="pg" id="pg-bugs"></div>
+    <div id="bh-intro" class="card intro">
+      <h3>10 Java snippets. Find the bug.</h3>
+      <p>Tap the buggy line before the timer runs out, or pick what the code prints. Line questions earn up to 5 extra points for speed.</p>
+      <button class="btn acc" id="bh-go">Start round</button>
+    </div>
+    <div id="bh-play" hidden>
+      <div class="hud"><span>Score <b id="bh-score">0</b></span><span id="bh-q"></span><span class="clock" id="bh-clock"></span></div>
+      <div class="timebar" style="margin-top:8px"><i id="bh-bar"></i></div>
+      <p class="bh-ask" id="bh-ask"></p>
+      <div class="jcode" id="bh-code"></div>
+      <div class="opts mono" id="bh-opts"></div>
+      <div class="why" id="bh-why" hidden></div>
+      <button class="btn pri" id="bh-next" hidden>Next</button>
+    </div>
+    <div id="bh-end" class="card intro" hidden></div>
+    <div id="bh-cats"></div>
+  </div>
+</section>
 
-/* ---------- SUDOKU ---------- */
-const HOLES = { easy: 38, medium: 47, hard: 54 };
-function canPlace(g, i, n) {
-  const r = Math.floor(i / 9), c = i % 9, br = r - r % 3, bc = c - c % 3;
-  for (let k = 0; k < 9; k++) {
-    if (g[r * 9 + k] === n || g[k * 9 + c] === n) return false;
-    if (g[(br + Math.floor(k / 3)) * 9 + bc + k % 3] === n) return false;
-  }
-  return true;
-}
-function fillGrid(g) {
-  const i = g.indexOf(0); if (i < 0) return true;
-  for (const n of shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9])) { if (canPlace(g, i, n)) { g[i] = n; if (fillGrid(g)) return true; g[i] = 0; } }
-  return false;
-}
-function countSol(g, lim) {
-  let best = -1, bc = null;
-  for (let i = 0; i < 81; i++) if (!g[i]) {
-    const c = []; for (let n = 1; n <= 9; n++) if (canPlace(g, i, n)) c.push(n);
-    if (!c.length) return 0;
-    if (!bc || c.length < bc.length) { best = i; bc = c; if (c.length === 1) break; }
-  }
-  if (best < 0) return 1;
-  let t = 0;
-  for (const n of bc) { g[best] = n; t += countSol(g, lim - t); g[best] = 0; if (t >= lim) break; }
-  return t;
-}
-function makePuzzle(holes) {
-  const sol = Array(81).fill(0); fillGrid(sol);
-  const p = sol.slice(); let removed = 0;
-  for (const i of shuffle([...Array(81).keys()])) {
-    if (removed >= holes) break;
-    const v = p[i]; p[i] = 0;
-    if (countSol(p.slice(), 2) !== 1) p[i] = v; else removed++;
-  }
-  return { p, sol };
-}
-let sd = S.get('sudoku', null), sdDiff = S.get('sddiff', 'easy'), notesMode = false, sdTick = null;
-const grid = $('sd-grid'), pad = $('sd-pad');
-grid.innerHTML = [...Array(81).keys()].map(i => {
-  const r = Math.floor(i / 9), c = i % 9;
-  return `<button class="cell${c % 3 === 2 && c < 8 ? ' br' : ''}${r % 3 === 2 && r < 8 ? ' bb' : ''}${c === 8 ? ' c8' : ''}${r === 8 ? ' r8' : ''}" data-i="${i}" role="gridcell"></button>`;
-}).join('');
-pad.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-n="${n}">${n}</button>`).join('');
-const cells = [...grid.children];
-function sdSave() { S.set('sudoku', sd); }
-function sdNew() {
-  $('sd-msg').textContent = 'Making a puzzle';
-  setTimeout(() => {
-    const { p, sol } = makePuzzle(HOLES[sdDiff]);
-    sd = { p, sol, cur: p.slice(), notes: Array(81).fill(0), sel: -1, diff: sdDiff, t: 0, err: 0, hints: 0, done: false, undo: [] };
-    sdSave(); sdRender();
-  }, 20);
-}
-function sdRender() {
-  document.querySelectorAll('#sd-diff button').forEach(b => b.classList.toggle('on', b.dataset.d === sdDiff));
-  $('sd-notes').classList.toggle('on', notesMode);
-  if (!sd) return;
-  const s = sd.sel, sv = s >= 0 ? sd.cur[s] : 0, sr = Math.floor(s / 9), sc = s % 9;
-  cells.forEach((el, i) => {
-    const r = Math.floor(i / 9), c = i % 9, v = sd.cur[i];
-    const peer = s >= 0 && (r === sr || c === sc || (Math.floor(r / 3) === Math.floor(sr / 3) && Math.floor(c / 3) === Math.floor(sc / 3)));
-    el.classList.remove('g', 'peer', 'same', 'sel', 'err');
-    if (sd.p[i]) el.classList.add('g');
-    if (peer) el.classList.add('peer');
-    if (sv && v === sv) el.classList.add('same');
-    if (i === s) el.classList.add('sel');
-    if (v && v !== sd.sol[i]) el.classList.add('err');
-    if (v) el.textContent = v;
-    else if (sd.notes[i]) el.innerHTML = '<span class="nt">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<span>${sd.notes[i] & (1 << n) ? n : ''}</span>`).join('') + '</span>';
-    else el.textContent = '';
-    el.setAttribute('aria-label', `Row ${r + 1} column ${c + 1}, ${v || 'empty'}`);
-  });
-  const cnt = Array(10).fill(0); sd.cur.forEach((v, i) => { if (v && v === sd.sol[i]) cnt[v]++; });
-  [...pad.children].forEach((b, k) => b.disabled = cnt[k + 1] >= 9 || sd.done);
-  $('sd-time').textContent = fmt(sd.t);
-  const best = S.get('sdbest', {})[sd.diff];
-  $('sd-msg').textContent = sd.done ? `Solved in ${fmt(sd.t)}${sd.hints ? ` with ${sd.hints} hint${sd.hints > 1 ? 's' : ''}` : ''}. Tap New puzzle for another.`
-    : `${sd.diff[0].toUpperCase() + sd.diff.slice(1)} · mistakes ${sd.err}${best ? ' · best ' + fmt(best) : ''}`;
-}
-function sdWinCheck() {
-  if (sd.cur.every((v, i) => v === sd.sol[i])) {
-    sd.done = true; sd.sel = -1;
-    const b = S.get('sdbest', {});
-    if (!sd.hints && (!b[sd.diff] || sd.t < b[sd.diff])) { b[sd.diff] = sd.t; S.set('sdbest', b); }
-    beep(660, .12); setTimeout(() => beep(990, .2), 130);
-  }
-}
-function sdInput(n) {
-  if (!sd || sd.done) return;
-  const i = sd.sel; if (i < 0 || sd.p[i]) return;
-  sd.undo.push([i, sd.cur[i], sd.notes[i]]); if (sd.undo.length > 300) sd.undo.shift();
-  if (notesMode && n) { sd.notes[i] ^= 1 << n; sd.cur[i] = 0; }
-  else {
-    sd.cur[i] = sd.cur[i] === n ? 0 : n; sd.notes[i] = 0;
-    if (n && sd.cur[i] === n) {
-      if (n !== sd.sol[i]) sd.err++;
-      else { const r = Math.floor(i / 9), c = i % 9; for (let k = 0; k < 81; k++) { const kr = Math.floor(k / 9), kc = k % 9; if (kr === r || kc === c || (Math.floor(kr / 3) === Math.floor(r / 3) && Math.floor(kc / 3) === Math.floor(c / 3))) sd.notes[k] &= ~(1 << n); } }
-    }
-  }
-  sdWinCheck(); sdSave(); sdRender();
-}
-grid.addEventListener('click', e => { const b = e.target.closest('.cell'); if (!b || !sd || sd.done) return; sd.sel = +b.dataset.i; sdRender(); });
-pad.addEventListener('click', e => { const b = e.target.closest('button'); if (b) sdInput(+b.dataset.n); });
-$('sd-erase').onclick = () => sdInput(0);
-$('sd-notes').onclick = () => { notesMode = !notesMode; sdRender(); };
-$('sd-undo').onclick = () => { if (!sd || sd.done || !sd.undo.length) return; const [i, v, nt] = sd.undo.pop(); sd.cur[i] = v; sd.notes[i] = nt; sd.sel = i; sdSave(); sdRender(); };
-$('sd-hint').onclick = () => {
-  if (!sd || sd.done) return;
-  let i = sd.sel;
-  if (i < 0 || sd.p[i] || sd.cur[i] === sd.sol[i]) { const open = sd.cur.map((v, k) => v === sd.sol[k] ? -1 : k).filter(k => k >= 0); if (!open.length) return; i = pick(open); }
-  sd.undo.push([i, sd.cur[i], sd.notes[i]]);
-  sd.cur[i] = sd.sol[i]; sd.notes[i] = 0; sd.sel = i; sd.hints++;
-  sdWinCheck(); sdSave(); sdRender();
-};
-$('sd-diff').onclick = e => { const b = e.target.closest('button'); if (!b) return; sdDiff = b.dataset.d; S.set('sddiff', sdDiff); sdRender(); if (!sd || sd.done || confirmNew()) sdNew(); };
-let newArmed = 0;
-function confirmNew() { if (Date.now() - newArmed < 2500) return true; newArmed = Date.now(); $('sd-msg').textContent = 'Tap again to start a new puzzle and drop this one.'; return false; }
-$('sd-new').onclick = () => { if (!sd || sd.done || sd.cur.every((v, i) => v === sd.p[i]) || confirmNew()) sdNew(); };
-function sdKey(e) {
-  if (!sd) return;
-  if (/^[1-9]$/.test(e.key)) return sdInput(+e.key);
-  if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') return sdInput(0);
-  if (e.key === 'n') { notesMode = !notesMode; return sdRender(); }
-  const mv = { ArrowUp: -9, ArrowDown: 9, ArrowLeft: -1, ArrowRight: 1 }[e.key];
-  if (mv && !sd.done) { e.preventDefault(); sd.sel = sd.sel < 0 ? 40 : (sd.sel + mv + 81) % 81; sdRender(); }
-}
-const SD = {
-  enter() { if (!sd) sdNew(); else sdRender(); clearInterval(sdTick); sdTick = setInterval(() => { if (sd && !sd.done && !document.hidden) { sd.t++; $('sd-time').textContent = fmt(sd.t); if (sd.t % 5 === 0) sdSave(); } }, 1000); },
-  leave() { clearInterval(sdTick); if (sd) sdSave(); },
-  key: sdKey
-};
+<!-- DUTCH -->
+<section class="view" id="dutch" hidden>
+  <div class="bar"><a href="#" class="back" aria-label="Back">&#8249;</a><h2>Dutch flashcards</h2><span class="meta" id="nl-meta"></span></div>
+  <div class="body">
+    <div class="pg" id="pg-dutch"></div>
+    <div id="nl-home">
+      <div class="lvls" id="nl-lvls"></div>
+      <p class="note" id="nl-plan"></p>
+      <button class="btn acc" id="nl-go" style="width:100%">Start session</button>
+    </div>
+    <div id="nl-play" hidden>
+      <div class="hud"><span id="nl-pos"></span><span id="nl-dir"></span><button class="btn" id="nl-say" hidden>Speak</button></div>
+      <div class="timebar" style="margin-top:8px"><i id="nl-bar"></i></div>
+      <div class="fc" id="nl-card"></div>
+      <div id="nl-ans"></div>
+      <div class="fb" id="nl-fb" hidden></div>
+      <button class="btn pri" id="nl-next" hidden>Next</button>
+    </div>
+    <div id="nl-end" class="card intro" hidden></div>
+  </div>
+</section>
 
-/* ---------- PACE BRAIN ---------- */
-const DIST = [[5, '5 km'], [10, '10 km'], [21.0975, 'Half marathon'], [42.195, 'Marathon'], [3, '3 km'], [15, '15 km']];
-function choices(ans, step, f) {
-  const set = new Set([f(ans)]);
-  for (const o of shuffle([-3, -2, -1, 1, 2, 3])) { if (set.size >= 4) break; const v = ans + o * step; if (v > 0) set.add(f(v)); }
-  return { a: f(ans), o: shuffle([...set]) };
-}
-const GENS = [
-  () => { const [d, l] = pick(DIST), p = rnd(42, 84) * 5, a = d * p; return { s: 'Finish time?', t: l, p: `at ${fmt(p)} /km`, ...choices(a, d * 8, fmt) }; },
-  () => { const [d, l] = pick(DIST.slice(0, 3)), p = rnd(42, 84) * 5; return { s: 'Pace per km?', t: l, p: `in ${fmt(d * p)}`, ...choices(p, 6, v => fmt(v) + ' /km') }; },
-  () => { const pm = rnd(66, 120) * 5; return { s: 'Same pace per km?', t: `${fmt(pm)} per mile`, p: '1 mile = 1.609 km', ...choices(pm / 1.609344, 9, v => fmt(v) + ' /km') }; },
-  () => { const k = rnd(16, 36) / 2; return { s: 'Treadmill pace?', t: `${k.toFixed(1)} km/h`, p: 'per km', ...choices(3600 / k, 9, v => fmt(v) + ' /km') }; },
-  () => { const p = rnd(42, 84) * 5; return { s: 'Speed?', t: `${fmt(p)} /km`, p: 'in km/h', ...choices(3600 / p, .6, v => v.toFixed(1) + ' km/h') }; }
-];
-let pb = null, pbTimer = null;
-function pbBest() { const b = S.get('pbbest', 0); $('pb-best').textContent = b ? 'Best ' + b : ''; return b; }
-function pbNext() {
-  const q = pick(GENS)();
-  pb.q = q; pb.lock = false;
-  $('pb-q').innerHTML = `<small>${q.s}</small><h3>${q.t}</h3><p>${q.p}</p>`;
-  $('pb-opts').innerHTML = q.o.map(o => `<button>${o}</button>`).join('');
-}
-function pbStart() {
-  pb = { score: 0, streak: 0, right: 0, tries: 0, left: 60, end: Date.now() + 60000 };
-  $('pb-intro').hidden = true; $('pb-end').hidden = true; $('pb-play').hidden = false;
-  $('pb-score').textContent = 0; $('pb-streak').textContent = 0;
-  pbNext(); clearInterval(pbTimer); pbTimer = setInterval(pbTick, 200); pbTick();
-}
-function pbTick() {
-  const left = Math.max(0, (pb.end - Date.now()) / 1000);
-  $('pb-clock').textContent = Math.ceil(left); $('pb-clock').classList.toggle('low', left <= 10);
-  $('pb-bar').style.width = (left / 60 * 100) + '%';
-  if (left <= 0) pbFinish();
-}
-function pbFinish() {
-  clearInterval(pbTimer); pbTimer = null;
-  const prev = S.get('pbbest', 0), rec = pb.score > prev;
-  if (rec) S.set('pbbest', pb.score);
-  $('pb-play').hidden = true; const e = $('pb-end'); e.hidden = false;
-  e.innerHTML = `<div class="bignum">${pb.score}</div><h3>${rec ? 'New best!' : 'Time'}</h3><p>${pb.right} of ${pb.tries} right${pb.tries ? ` (${Math.round(pb.right / pb.tries * 100)}%)` : ''}. Best ${Math.max(prev, pb.score)}.</p><button class="btn acc" id="pb-again">Go again</button>`;
-  $('pb-again').onclick = pbStart; pbBest();
-}
-$('pb-go').onclick = pbStart;
-$('pb-opts').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b || !pb || pb.lock || !pbTimer) return;
-  pb.lock = true; pb.tries++;
-  const ok = b.textContent === pb.q.a;
-  if (ok) { pb.right++; pb.streak++; pb.score += 1 + (pb.streak >= 5 ? 1 : 0); b.classList.add('right'); }
-  else { pb.streak = 0; pb.end -= 3000; b.classList.add('wrong'); [...$('pb-opts').children].forEach(x => { if (x.textContent === pb.q.a) x.classList.add('right'); }); }
-  $('pb-score').textContent = pb.score; $('pb-streak').textContent = pb.streak;
-  setTimeout(() => { if (pbTimer) pbNext(); }, ok ? 350 : 900);
-});
-const PB = {
-  enter() { pbBest(); if (!pbTimer) { $('pb-intro').hidden = !$('pb-end').hidden; $('pb-play').hidden = true; } },
-  leave() { if (pbTimer) { clearInterval(pbTimer); pbTimer = null; $('pb-play').hidden = true; $('pb-end').hidden = true; $('pb-intro').hidden = false; } },
-  key(e) { const k = { '1': 0, '2': 1, '3': 2, '4': 3 }[e.key]; if (k != null && pbTimer) $('pb-opts').children[k]?.click(); else if (e.key === 'Enter' && !pbTimer) pbStart(); }
-};
+<!-- SYNTAX SHEET -->
+<div class="sheet" id="syn" hidden role="dialog" aria-label="JavaScript syntax cheat sheet">
+  <div class="sh-top"><h2>JavaScript syntax</h2><button class="btn" id="syn-x">Close</button></div>
+  <input id="syn-q" type="search" placeholder="Search: map, loop, string" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Search the cheat sheet">
+  <div class="scroll syn-nav" id="syn-nav"></div>
+  <div id="syn-list"></div>
+</div>
 
-/* ---------- STORM DODGER ---------- */
-const cv = $('dg-cv'), ctx = cv.getContext('2d');
-let W = 0, H = 0, dg = null, dgRaf = 0, dgLast = 0, keys = {};
-const haze = [...Array(7)].map(() => ({ x: Math.random(), y: Math.random(), r: 30 + Math.random() * 50, s: .25 + Math.random() * .2 }));
-function dgSize() { const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1; W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); if (!dgRaf) dgDraw(); }
-const dgRO = new ResizeObserver(dgSize); dgRO.observe(cv);
-function dgReset() { dg = { px: W / 2, tx: W / 2, obs: [], stars: [], t: 0, score: 0, spawn: 0, sspawn: 1.2, run: true, over: false }; }
-function dgBest() { return S.get('dgbest', 0); }
-function plane(x, y, tilt) {
-  ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
-  ctx.fillStyle = 'rgba(0,0,0,.15)'; ctx.beginPath(); ctx.ellipse(6, 14, 30, 8, 0, 0, 7); ctx.fill();
-  ctx.fillStyle = '#fff';
-  ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(32, 10); ctx.lineTo(32, 16); ctx.lineTo(0, 9); ctx.lineTo(-32, 16); ctx.lineTo(-32, 10); ctx.closePath(); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(0, 22); ctx.lineTo(13, 31); ctx.lineTo(13, 35); ctx.lineTo(0, 31); ctx.lineTo(-13, 35); ctx.lineTo(-13, 31); ctx.closePath(); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(0, 4, 6.5, 30, 0, 0, 7); ctx.fill();
-  ctx.fillStyle = '#ffc928'; ctx.fillRect(30, 9, 3, 8); ctx.fillRect(-33, 9, 3, 8);
-  ctx.fillStyle = '#1f6fe0'; ctx.beginPath(); ctx.ellipse(0, -16, 3.5, 6, 0, 0, 7); ctx.fill();
-  ctx.fillStyle = '#c8d2df'; ctx.fillRect(12, 6, 5, 8); ctx.fillRect(-17, 6, 5, 8);
-  ctx.restore();
-}
-function cloudParts(o) { return [[o.x, o.y, o.r], [o.x - o.r * .75, o.y + o.r * .3, o.r * .68], [o.x + o.r * .75, o.y + o.r * .3, o.r * .68]]; }
-function star(x, y, r, a) {
-  ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = '#ffc928'; ctx.beginPath();
-  for (let i = 0; i < 10; i++) { const rr = i % 2 ? r * .45 : r, t = i * Math.PI / 5 - Math.PI / 2; ctx.lineTo(Math.cos(t) * rr, Math.sin(t) * rr); }
-  ctx.closePath(); ctx.fill(); ctx.restore();
-}
-function dgDraw() {
-  if (!W) return;
-  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2f8cff'); g.addColorStop(1, '#a9d6ff');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(255,255,255,.35)';
-  for (const h of haze) { ctx.beginPath(); ctx.ellipse(h.x * W, h.y * H, h.r, h.r * .35, 0, 0, 7); ctx.fill(); }
-  if (!dg) { plane(W / 2, H - 90, 0); return; }
-  for (const s of dg.stars) star(s.x, s.y, 12, s.a);
-  for (const o of dg.obs) {
-    const parts = cloudParts(o);
-    ctx.fillStyle = '#4f5d75'; for (const [x, y, r] of parts) { ctx.beginPath(); ctx.arc(x, y + 4, r, 0, 7); ctx.fill(); }
-    ctx.fillStyle = '#6b7a93'; for (const [x, y, r] of parts) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
-    if (o.bolt) { ctx.strokeStyle = '#ffe066'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(o.x, o.y + o.r * .6); ctx.lineTo(o.x - 6, o.y + o.r + 10); ctx.lineTo(o.x + 4, o.y + o.r + 10); ctx.lineTo(o.x - 4, o.y + o.r + 26); ctx.stroke(); }
-  }
-  plane(dg.px, H - 90, Math.max(-.35, Math.min(.35, (dg.tx - dg.px) / 120)));
-}
-function dgLoop(ts) {
-  const dt = Math.min(.033, (ts - (dgLast || ts)) / 1000); dgLast = ts;
-  if (dg && dg.run) {
-    dg.t += dt;
-    const sp = Math.min(560, 170 + dg.t * 7), sc = Math.min(1.2, Math.max(.75, W / 420));
-    if (keys.ArrowLeft || keys.a) dg.tx -= 460 * dt;
-    if (keys.ArrowRight || keys.d) dg.tx += 460 * dt;
-    dg.tx = Math.max(34, Math.min(W - 34, dg.tx));
-    dg.px += (dg.tx - dg.px) * Math.min(1, dt * 12);
-    dg.spawn -= dt; dg.sspawn -= dt;
-    if (dg.spawn <= 0) { dg.spawn = Math.max(.32, 1.05 - dg.t * .018); const r = rnd(18, 32) * sc; dg.obs.push({ x: rnd(r, W - r), y: -r * 2, r, bolt: Math.random() < .25, v: sp * (.85 + Math.random() * .3) }); }
-    if (dg.sspawn <= 0) { dg.sspawn = 1.4 + Math.random(); dg.stars.push({ x: rnd(30, W - 30), y: -20, a: 0 }); }
-    for (const o of dg.obs) o.y += o.v * dt;
-    for (const s of dg.stars) { s.y += sp * .8 * dt; s.a += dt * 3; }
-    for (const h of haze) { h.y += sp * h.s * dt / H; if (h.y > 1.15) { h.y = -.15; h.x = Math.random(); } }
-    dg.obs = dg.obs.filter(o => o.y < H + 60); dg.stars = dg.stars.filter(s => s.y < H + 30 && !s.got);
-    dg.score += dt * 10;
-    const py = H - 90, body = [[dg.px, py - 10, 9], [dg.px, py + 12, 8], [dg.px - 20, py + 10, 7], [dg.px + 20, py + 10, 7]];
-    hit: for (const o of dg.obs) for (const [x, y, r] of cloudParts(o)) for (const [bx, by, br] of body) { if ((x - bx) ** 2 + (y - by) ** 2 < (r * .88 + br) ** 2) { dgCrash(); break hit; } }
-    for (const s of dg.stars) if ((s.x - dg.px) ** 2 + (s.y - py) ** 2 < 36 ** 2) { s.got = true; dg.score += 25; beep(1200, .08); }
-    $('dg-score').textContent = Math.floor(dg.score);
-  }
-  dgDraw();
-  dgRaf = dg && dg.run ? requestAnimationFrame(dgLoop) : 0;
-}
-function dgCrash() {
-  dg.run = false; dg.over = true; beep(180, .35);
-  const s = Math.floor(dg.score), b = dgBest(), rec = s > b; if (rec) S.set('dgbest', s);
-  dgOverlay(rec ? 'New best!' : 'Turbulence!', `Score ${s}. Best ${Math.max(s, b)}.`, 'Fly again');
-}
-function dgOverlay(h, p, btn) { const o = $('dg-over'); o.hidden = false; o.innerHTML = `<div><h3>${h}</h3><p>${p}</p><button class="btn acc" id="dg-go">${btn}</button></div>`; $('dg-go').onclick = dgGo; }
-function dgGo() { $('dg-over').hidden = true; if (!dg || dg.over) dgReset(); dg.run = true; dgLast = 0; if (!dgRaf) dgRaf = requestAnimationFrame(dgLoop); }
-function dgPause() { if (dg && dg.run) { dg.run = false; cancelAnimationFrame(dgRaf); dgRaf = 0; dgOverlay('Paused', `Score ${Math.floor(dg.score)}`, 'Resume'); } }
-$('dg-go').onclick = dgGo;
-const steer = e => { if (dg && dg.run) dg.tx = e.clientX - cv.getBoundingClientRect().left; };
-cv.addEventListener('pointerdown', e => { steer(e); cv.setPointerCapture?.(e.pointerId); });
-cv.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'mouse') steer(e); });
-const DG = {
-  enter() { dgSize(); const b = dgBest(); if (!dg || dg.over) $('dg-score').textContent = b ? 'Best ' + b : '0'; },
-  leave() { dgPause(); },
-  key(e) { if (e.type === 'keydown' && (e.key === ' ' || e.key === 'Enter') && !$('dg-over').hidden) { e.preventDefault(); dgGo(); } }
-};
-
-/* ---------- WORD SCRAMBLE ---------- */
-const WORDS = {
-  'Travel': 'PASSPORT LUGGAGE BOARDING RUNWAY TAKEOFF LANDING COCKPIT LAYOVER AIRPORT TERMINAL CUSTOMS SUITCASE JETLAG PILOT CABIN AISLE WINDOW HORIZON ALTITUDE COMPASS ITINERARY SOUVENIR JOURNEY VOYAGE TICKET VISA DEPARTURE ARRIVAL GATE PROPELLER HELICOPTER BACKPACK HOSTEL CRUISE TOURIST POSTCARD SEATBELT TRAY BLANKET HEADPHONES CAPTAIN AIRLINE ESCALATOR SECURITY BAGGAGE CARRYON SNACKS'.split(' '),
-  'Training': 'SQUAT DEADLIFT BENCH PLANK LUNGE BARBELL DUMBBELL KETTLEBELL PROTEIN RECOVERY STRETCH TEMPO INTERVAL SPRINT MARATHON STRIDE CADENCE TAPER STAMINA ENDURANCE MUSCLE CARDIO HAMSTRING QUADRICEPS GLUTES TRICEPS BICEPS DELTOID PULLUP PUSHUP WARMUP COOLDOWN HYDRATION FARTLEK THRESHOLD HILLS TRAINERS STOPWATCH PERSONAL RECORD SPLITS MILEAGE MOBILITY SUPERSET REPS ROWING LACTATE'.split(' '),
-  'Cities': 'AMSTERDAM ATHENS LISBON TOKYO SYDNEY BERLIN MADRID PARIS LONDON ROME VIENNA PRAGUE DUBLIN OSLO HELSINKI ISTANBUL CAIRO NAIROBI TORONTO CHICAGO BOSTON SEATTLE DENVER MIAMI HAVANA LIMA BOGOTA SANTIAGO MUMBAI DELHI BANGKOK HANOI SEOUL BEIJING SHANGHAI SINGAPORE JAKARTA MANILA AUCKLAND DUBAI DOHA ROTTERDAM UTRECHT BRUSSELS COPENHAGEN STOCKHOLM ZURICH MILAN BARCELONA NAPLES'.split(' ')
-};
-const ALL = Object.entries(WORDS).flatMap(([c, ws]) => ws.map(w => ({ w, c })));
-let ws = null, wsStats = S.get('ws', { score: 0, streak: 0, best: 0 }), wsRecent = [];
-function wsNew() {
-  let it; do { it = pick(ALL); } while (wsRecent.includes(it.w));
-  wsRecent.push(it.w); if (wsRecent.length > 40) wsRecent.shift();
-  let letters; do { letters = shuffle(it.w.split('')); } while (letters.join('') === it.w && new Set(it.w).size > 1);
-  ws = { ...it, tiles: letters.map((ch, id) => ({ ch, id })), ans: [], hints: 0, lock: false };
-  $('ws-reveal').textContent = ''; wsRender();
-}
-function wsRender() {
-  $('ws-cat').textContent = ws.c; $('ws-streak').textContent = wsStats.streak; $('ws-best').textContent = wsStats.best; $('ws-score').textContent = wsStats.score;
-  const sl = $('ws-slots'); sl.className = 'slots';
-  sl.innerHTML = ws.w.split('').map((_, k) => { const id = ws.ans[k]; return `<button class="slot${id != null ? ' f' : ''}" data-k="${k}" aria-label="slot ${k + 1}">${id != null ? ws.tiles[id].ch : ''}</button>`; }).join('');
-  $('ws-pool').innerHTML = ws.tiles.map(t => `<button class="tl${ws.ans.includes(t.id) ? ' used' : ''}" data-id="${t.id}">${t.ch}</button>`).join('');
-}
-function wsCheck() {
-  if (ws.ans.length < ws.w.length) return;
-  const got = ws.ans.map(id => ws.tiles[id].ch).join('');
-  if (got === ws.w) {
-    ws.lock = true; const pts = Math.max(1, ws.w.length - 2 * ws.hints);
-    wsStats.score += pts; wsStats.streak++; wsStats.best = Math.max(wsStats.best, wsStats.streak); S.set('ws', wsStats);
-    $('ws-slots').classList.add('win'); $('ws-reveal').textContent = '+' + pts; beep(880, .1);
-    $('ws-score').textContent = wsStats.score;
-    setTimeout(wsNew, 800);
-  } else {
-    const sl = $('ws-slots'); sl.classList.remove('shake'); void sl.offsetWidth; sl.classList.add('shake');
-  }
-}
-function wsAdd(id) { if (ws.lock || ws.ans.includes(id) || ws.ans.length >= ws.w.length) return; ws.ans.push(id); wsRender(); wsCheck(); }
-$('ws-pool').addEventListener('click', e => { const b = e.target.closest('.tl'); if (b) wsAdd(+b.dataset.id); });
-$('ws-slots').addEventListener('click', e => { const b = e.target.closest('.slot'); if (!b || ws.lock) return; const k = +b.dataset.k; if (k < ws.ans.length) { ws.ans.splice(k, 1); wsRender(); } });
-$('ws-clear').onclick = () => { if (ws.lock) return; ws.ans = []; wsRender(); };
-$('ws-hint').onclick = () => {
-  if (ws.lock) return;
-  const k = Math.min(ws.w.length, ws.hints + 1); ws.hints = k;
-  ws.ans = []; const used = new Set();
-  for (let i = 0; i < k; i++) { const t = ws.tiles.find(t => t.ch === ws.w[i] && !used.has(t.id)); used.add(t.id); ws.ans.push(t.id); }
-  wsRender(); wsCheck();
-};
-$('ws-skip').onclick = () => { if (ws.lock) return; ws.lock = true; wsStats.streak = 0; S.set('ws', wsStats); $('ws-reveal').textContent = ws.w; setTimeout(wsNew, 1300); };
-const WS = {
-  enter() { if (!ws) wsNew(); else wsRender(); },
-  leave() {},
-  key(e) {
-    if (!ws || ws.lock) return;
-    if (e.key === 'Backspace') { ws.ans.pop(); return wsRender(); }
-    const ch = e.key.toUpperCase(); if (!/^[A-Z]$/.test(ch)) return;
-    const t = ws.tiles.find(t => t.ch === ch && !ws.ans.includes(t.id)); if (t) wsAdd(t.id);
-  }
-};
-
-/* ---------- SEAT STRETCH ---------- */
-const MOVES = [
-  ['Ankle pumps', 30, 'Heels on the floor, lift your toes up high, then point them down. Keep a steady rhythm.'],
-  ['Ankle circles', 30, 'Lift one foot a little and draw slow circles. Switch direction, then switch feet halfway.'],
-  ['Seated march', 30, 'Sit tall and lift one knee a few centimetres, lower it, then the other.'],
-  ['Calf raises', 30, 'Feet flat, press up onto the balls of your feet, hold a second, lower slowly.'],
-  ['Glute squeezes', 30, 'Squeeze your glutes for three seconds, then relax for three.'],
-  ['Shoulder rolls', 30, 'Roll both shoulders up, back and down in big slow circles. Reverse halfway.'],
-  ['Neck stretch, left', 20, 'Tilt your left ear towards your left shoulder. Let the right shoulder sink.'],
-  ['Neck stretch, right', 20, 'Tilt your right ear towards your right shoulder. Let the left shoulder sink.'],
-  ['Seated twist, left', 20, 'Sit tall, hold the left armrest and gently turn your chest to the left.'],
-  ['Seated twist, right', 20, 'Same to the right. Breathe out as you turn.'],
-  ['Chest opener', 30, 'Hold the back of the seat or clasp your hands behind you, squeeze your shoulder blades together and lift your chest.'],
-  ['Forward fold', 30, 'Feet flat, hinge forward from the hips with a long back and let your arms hang by your shins.'],
-  ['Hands and wrists', 30, 'Circle your wrists both ways, then spread your fingers wide and make a fist, ten times.'],
-  ['Box breathing', 40, 'Breathe in for four, hold for four, out for four, hold for four.']
-];
-let st = { i: 0, left: MOVES[0][1], run: false, snd: S.get('snd', true) }, stTimer = null, wake = null;
-$('st-list').innerHTML = MOVES.map((m, i) => `<li><button data-i="${i}"><span>${m[0]}</span><span>${m[1]}s</span></button></li>`).join('');
-function stRender() {
-  const [name, secs, how] = MOVES[st.i];
-  $('st-n').textContent = st.left; $('st-name').textContent = name; $('st-how').textContent = how;
-  $('st-step').textContent = `Move ${st.i + 1} of ${MOVES.length}`;
-  $('st-arc').style.strokeDashoffset = 326.7 * (1 - st.left / secs);
-  $('st-go').textContent = st.run ? 'Pause' : (st.i === 0 && st.left === secs ? 'Start' : 'Resume');
-  $('st-snd').textContent = st.snd ? 'Sound on' : 'Sound off';
-  [...$('st-list').querySelectorAll('button')].forEach((b, i) => { b.classList.toggle('cur', i === st.i); b.classList.toggle('done', i < st.i); });
-}
-function stGo(i) { st.i = Math.max(0, Math.min(MOVES.length - 1, i)); st.left = MOVES[st.i][1]; stRender(); }
-async function stWake(on) { try { if (on && 'wakeLock' in navigator) wake = await navigator.wakeLock.request('screen'); else if (!on && wake) { await wake.release(); wake = null; } } catch (e) {} }
-function stToggle() {
-  st.run = !st.run;
-  clearInterval(stTimer);
-  if (st.run) {
-    stWake(true);
-    stTimer = setInterval(() => {
-      st.left--;
-      if (st.left <= 3 && st.left > 0 && st.snd) beep(660, .08);
-      if (st.left <= 0) {
-        if (st.snd) beep(990, .25);
-        if (st.i === MOVES.length - 1) { st.run = false; clearInterval(stTimer); stWake(false); stGo(0); $('st-step').textContent = 'Routine done. Nice work.'; return; }
-        stGo(st.i + 1); return;
-      }
-      stRender();
-    }, 1000);
-  } else stWake(false);
-  stRender();
-}
-$('st-go').onclick = stToggle;
-$('st-prev').onclick = () => stGo(st.i - 1);
-$('st-next').onclick = () => stGo(st.i + 1);
-$('st-snd').onclick = () => { st.snd = !st.snd; S.set('snd', st.snd); stRender(); };
-$('st-list').addEventListener('click', e => { const b = e.target.closest('button'); if (b) stGo(+b.dataset.i); });
-const ST = {
-  enter() { stRender(); },
-  leave() { if (st.run) stToggle(); },
-  key(e) { if (e.key === ' ') { e.preventDefault(); stToggle(); } else if (e.key === 'ArrowRight') stGo(st.i + 1); else if (e.key === 'ArrowLeft') stGo(st.i - 1); }
-};
-
-/* ---------- CODE CHALLENGES ---------- */
-// tests: [[args...], expected]. Expected values are compared deeply.
-const CH = [
-  { id: 'sum', lv: 1, t: 'Sum it up', fn: 'sum', d: 'Return the sum of all the numbers in <code>nums</code>. An empty array sums to 0.',
-    tests: [[[[1, 2, 3]], 6], [[[]], 0], [[[-1, 5, 10]], 14]],
-    h: 'Start a total at 0 and add each number in a <code>for...of</code> loop. Or try <code>reduce</code>.',
-    sol: 'function sum(nums) {\n  return nums.reduce((a, b) => a + b, 0);\n}' },
-  { id: 'reverse', lv: 1, t: 'Backwards', fn: 'reverse', d: 'Return the string <code>s</code> reversed.',
-    tests: [[['hello'], 'olleh'], [[''], ''], [['Flight'], 'thgilF']],
-    h: 'Turn it into an array with <code>split(\'\')</code>, reverse it, and <code>join</code> it back.',
-    sol: 'function reverse(s) {\n  return s.split(\'\').reverse().join(\'\');\n}' },
-  { id: 'formatTime', lv: 1, t: 'Stopwatch display', fn: 'formatTime', d: 'Turn a number of seconds into <code>m:ss</code>. Seconds always have two digits, and minutes can go past 59.',
-    tests: [[[125], '2:05'], [[60], '1:00'], [[5], '0:05'], [[3725], '62:05']],
-    h: 'Minutes are <code>Math.floor(sec / 60)</code>, seconds are <code>sec % 60</code>. <code>String(x).padStart(2, \'0\')</code> adds the leading zero.',
-    sol: 'function formatTime(sec) {\n  const m = Math.floor(sec / 60);\n  const s = sec % 60;\n  return m + \':\' + String(s).padStart(2, \'0\');\n}' },
-  { id: 'countVowels', lv: 1, t: 'Count the vowels', fn: 'countVowels', d: 'Return how many vowels (a, e, i, o, u) are in <code>s</code>, upper or lower case.',
-    tests: [[['flight mode'], 3], [['AEIOU'], 5], [['rhythm'], 0]],
-    h: 'Lower-case the string, then check each letter with <code>\'aeiou\'.includes(ch)</code>.',
-    sol: 'function countVowels(s) {\n  let n = 0;\n  for (const ch of s.toLowerCase()) {\n    if (\'aeiou\'.includes(ch)) n++;\n  }\n  return n;\n}' },
-  { id: 'factorial', lv: 1, t: 'Factorial', fn: 'factorial', d: 'Return <code>n!</code>, which is 1 × 2 × … × n. The factorial of 0 is 1.',
-    tests: [[[5], 120], [[0], 1], [[10], 3628800]],
-    h: 'Start with 1 and multiply by every number from 2 up to n.',
-    sol: 'function factorial(n) {\n  let r = 1;\n  for (let i = 2; i <= n; i++) r *= i;\n  return r;\n}' },
-  { id: 'evens', lv: 1, t: 'Only the evens', fn: 'evens', d: 'Return a new array with only the even numbers from <code>nums</code>, in the same order.',
-    tests: [[[[1, 2, 3, 4, 5, 6]], [2, 4, 6]], [[[]], []], [[[7, 9]], []]],
-    h: 'A number is even when <code>n % 2 === 0</code>. Look up <code>filter</code>.',
-    sol: 'function evens(nums) {\n  return nums.filter(n => n % 2 === 0);\n}' },
-  { id: 'maxOf', lv: 1, t: 'Biggest number', fn: 'maxOf', d: 'Return the largest number in a non-empty array. Try it without <code>Math.max</code>.',
-    tests: [[[[3, 7, 2]], 7], [[[-5, -2, -9]], -2], [[[42]], 42]],
-    h: 'Start with the first item as your best, then loop and replace it whenever you find a bigger one. Don\'t start at 0: think about negative numbers.',
-    sol: 'function maxOf(nums) {\n  let best = nums[0];\n  for (const n of nums) if (n > best) best = n;\n  return best;\n}' },
-  { id: 'toF', lv: 1, t: 'Celsius to Fahrenheit', fn: 'toF', d: 'Convert a temperature in Celsius to Fahrenheit: multiply by 9/5, then add 32.',
-    tests: [[[0], 32], [[100], 212], [[-40], -40], [[25], 77]],
-    h: 'It\'s one line: <code>c * 9 / 5 + 32</code>.',
-    sol: 'function toF(c) {\n  return c * 9 / 5 + 32;\n}' },
-  { id: 'titleCase', lv: 1, t: 'Title case', fn: 'titleCase', d: 'Capitalise the first letter of each word and lower-case the rest. Words are separated by single spaces.',
-    tests: [[['the quick fox'], 'The Quick Fox'], [['a'], 'A'], [['hello WORLD'], 'Hello World']],
-    h: '<code>split(\' \')</code>, change each word with <code>map</code>, then <code>join(\' \')</code>.',
-    sol: 'function titleCase(s) {\n  return s.split(\' \')\n    .map(w => w[0].toUpperCase() + w.slice(1).toLowerCase())\n    .join(\' \');\n}' },
-  { id: 'countChar', lv: 1, t: 'Letter counter', fn: 'countChar', d: 'Return how many times the character <code>ch</code> appears in <code>s</code>. Case matters.',
-    tests: [[['banana', 'a'], 3], [['hello', 'z'], 0], [['Mississippi', 's'], 4]],
-    h: 'Loop over the string and add 1 each time a character equals <code>ch</code>.',
-    sol: 'function countChar(s, ch) {\n  let n = 0;\n  for (const c of s) if (c === ch) n++;\n  return n;\n}' },
-  { id: 'isPalindrome', lv: 1, t: 'Palindrome', fn: 'isPalindrome', d: 'Return <code>true</code> if <code>s</code> reads the same backwards. Ignore case and anything that isn\'t a letter or digit.',
-    tests: [[['racecar'], true], [['Racecar'], true], [['A man, a plan, a canal: Panama'], true], [['hello'], false]],
-    h: 'Clean it first: <code>s.toLowerCase().replace(/[^a-z0-9]/g, \'\')</code>. Then compare it with its reverse.',
-    sol: 'function isPalindrome(s) {\n  const t = s.toLowerCase().replace(/[^a-z0-9]/g, \'\');\n  return t === t.split(\'\').reverse().join(\'\');\n}' },
-  { id: 'fizzBuzz', lv: 1, t: 'FizzBuzz', fn: 'fizzBuzz', d: 'Return an array of strings for 1 to <code>n</code>. Multiples of 3 become <code>"Fizz"</code>, multiples of 5 become <code>"Buzz"</code>, multiples of both become <code>"FizzBuzz"</code>, and every other number is the number as a string.',
-    tests: [[[5], ['1', '2', 'Fizz', '4', 'Buzz']], [[1], ['1']], [[15], ['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13', '14', 'FizzBuzz']]],
-    h: 'Check for 15 (both) first, otherwise 15 would be caught by the 3 rule.',
-    sol: 'function fizzBuzz(n) {\n  const out = [];\n  for (let i = 1; i <= n; i++) {\n    if (i % 15 === 0) out.push(\'FizzBuzz\');\n    else if (i % 3 === 0) out.push(\'Fizz\');\n    else if (i % 5 === 0) out.push(\'Buzz\');\n    else out.push(String(i));\n  }\n  return out;\n}' },
-
-  { id: 'twoSum', lv: 2, t: 'Two sum', fn: 'twoSum', d: 'Find the two different positions in <code>nums</code> whose values add up to <code>target</code>. Return them as <code>[i, j]</code> with <code>i &lt; j</code>. There is always exactly one answer.',
-    tests: [[[[2, 7, 11, 15], 9], [0, 1]], [[[3, 2, 4], 6], [1, 2]], [[[3, 3], 6], [0, 1]]],
-    h: 'Two nested loops work. For a faster version, use a <code>Map</code> from value to index and look for <code>target - n</code>.',
-    sol: 'function twoSum(nums, target) {\n  const seen = new Map();\n  for (let j = 0; j < nums.length; j++) {\n    const need = target - nums[j];\n    if (seen.has(need)) return [seen.get(need), j];\n    seen.set(nums[j], j);\n  }\n}' },
-  { id: 'isAnagram', lv: 2, t: 'Anagrams', fn: 'isAnagram', d: 'Return <code>true</code> if <code>a</code> and <code>b</code> use exactly the same letters. Ignore spaces and case.',
-    tests: [[['listen', 'silent'], true], [['rat', 'car'], false], [['Dormitory', 'dirty room'], true], [['aab', 'abb'], false]],
-    h: 'Normalise each string: lower-case it, remove spaces, sort the letters. Then compare.',
-    sol: 'function isAnagram(a, b) {\n  const norm = s => s.toLowerCase().replace(/ /g, \'\').split(\'\').sort().join(\'\');\n  return norm(a) === norm(b);\n}' },
-  { id: 'flatten', lv: 2, t: 'Flatten', fn: 'flatten', d: 'Flatten arrays nested to any depth into one flat array. Try it without <code>arr.flat()</code>.',
-    tests: [[[[1, [2, [3, [4]]], 5]], [1, 2, 3, 4, 5]], [[[]], []], [[[[1], [2, []]]], [1, 2]]],
-    h: 'Recursion: for each item, if <code>Array.isArray(item)</code>, flatten it and add its items, otherwise add the item.',
-    sol: 'function flatten(arr) {\n  const out = [];\n  for (const x of arr) {\n    if (Array.isArray(x)) out.push(...flatten(x));\n    else out.push(x);\n  }\n  return out;\n}' },
-  { id: 'chunk', lv: 2, t: 'Chunks', fn: 'chunk', d: 'Split <code>arr</code> into groups of <code>size</code>. The last group may be smaller.',
-    tests: [[[[1, 2, 3, 4, 5], 2], [[1, 2], [3, 4], [5]]], [[[], 3], []], [[[1, 2, 3], 3], [[1, 2, 3]]]],
-    h: 'Loop with <code>i += size</code> and push <code>arr.slice(i, i + size)</code>.',
-    sol: 'function chunk(arr, size) {\n  const out = [];\n  for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));\n  return out;\n}' },
-  { id: 'unique', lv: 2, t: 'No duplicates', fn: 'unique', d: 'Remove duplicates from <code>arr</code>, keeping the first appearance of each value in order.',
-    tests: [[[[1, 2, 2, 3, 1]], [1, 2, 3]], [[['a', 'b', 'a', 'c']], ['a', 'b', 'c']], [[[]], []]],
-    h: 'A <code>Set</code> only keeps one copy of each value, and it remembers insertion order.',
-    sol: 'function unique(arr) {\n  return [...new Set(arr)];\n}' },
-  { id: 'charCount', lv: 2, t: 'Letter map', fn: 'charCount', d: 'Return an object that maps each character in <code>s</code> to how many times it appears.',
-    tests: [[['hello'], { h: 1, e: 1, l: 2, o: 1 }], [[''], {}], [['aaa'], { a: 3 }]],
-    h: 'Start with <code>{}</code>. For each character: <code>counts[ch] = (counts[ch] || 0) + 1</code>.',
-    sol: 'function charCount(s) {\n  const counts = {};\n  for (const ch of s) counts[ch] = (counts[ch] || 0) + 1;\n  return counts;\n}' },
-  { id: 'fib', lv: 2, t: 'Fibonacci', fn: 'fib', d: 'Return the n-th Fibonacci number, where <code>fib(0) = 0</code>, <code>fib(1) = 1</code>, and each next one is the sum of the two before. It has to handle <code>fib(50)</code> fast.',
-    tests: [[[0], 0], [[1], 1], [[10], 55], [[50], 12586269025]],
-    h: 'Plain recursion is far too slow for 50. Keep two variables and walk forward n times.',
-    sol: 'function fib(n) {\n  let a = 0, b = 1;\n  for (let i = 0; i < n; i++) [a, b] = [b, a + b];\n  return a;\n}' },
-  { id: 'romanToInt', lv: 2, t: 'Roman numerals', fn: 'romanToInt', d: 'Convert a Roman numeral to a number. I=1, V=5, X=10, L=50, C=100, D=500, M=1000. A smaller value before a bigger one is subtracted, so IV is 4.',
-    tests: [[['III'], 3], [['IX'], 9], [['LVIII'], 58], [['MCMXCIV'], 1994]],
-    h: 'Go left to right. If the current value is smaller than the next one, subtract it, otherwise add it.',
-    sol: 'function romanToInt(s) {\n  const v = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };\n  let total = 0;\n  for (let i = 0; i < s.length; i++) {\n    const cur = v[s[i]], next = v[s[i + 1]] || 0;\n    total += cur < next ? -cur : cur;\n  }\n  return total;\n}' },
-  { id: 'validBrackets', lv: 2, t: 'Balanced brackets', fn: 'validBrackets', d: 'Return <code>true</code> if every <code>( [ {</code> in <code>s</code> is closed by the matching bracket, in the right order.',
-    tests: [[['()[]{}'], true], [['(]'], false], [['([{}])'], true], [['(('], false], [[''], true]],
-    h: 'Use an array as a stack. Push the opening brackets. For a closing bracket, pop and check that it matches.',
-    sol: 'function validBrackets(s) {\n  const pair = { \')\': \'(\', \']\': \'[\', \'}\': \'{\' };\n  const stack = [];\n  for (const ch of s) {\n    if (\'([{\'.includes(ch)) stack.push(ch);\n    else if (stack.pop() !== pair[ch]) return false;\n  }\n  return stack.length === 0;\n}' },
-  { id: 'mostFrequent', lv: 2, t: 'Most common', fn: 'mostFrequent', d: 'Return the value that appears most often in <code>arr</code>. There is always a single winner.',
-    tests: [[[['a', 'b', 'a']], 'a'], [[[3, 1, 3, 2, 1, 3]], 3], [[['x']], 'x']],
-    h: 'Count with a <code>Map</code> (it keeps numbers as numbers), then find the entry with the highest count.',
-    sol: 'function mostFrequent(arr) {\n  const m = new Map();\n  let best = arr[0];\n  for (const x of arr) {\n    m.set(x, (m.get(x) || 0) + 1);\n    if (m.get(x) > m.get(best)) best = x;\n  }\n  return best;\n}' },
-  { id: 'compress', lv: 2, t: 'Run-length', fn: 'compress', d: 'Compress runs of repeated characters: <code>"aaab"</code> becomes <code>"a3b1"</code>.',
-    tests: [[['aaabccdddd'], 'a3b1c2d4'], [[''], ''], [['a'], 'a1'], [['abc'], 'a1b1c1']],
-    h: 'Walk through the string and count while the next character is the same. When it changes, write the character and its count.',
-    sol: 'function compress(s) {\n  let out = \'\';\n  for (let i = 0; i < s.length; ) {\n    let j = i;\n    while (s[j] === s[i]) j++;\n    out += s[i] + (j - i);\n    i = j;\n  }\n  return out;\n}' },
-  { id: 'toCamel', lv: 2, t: 'camelCase', fn: 'toCamel', d: 'Turn space-separated words into camelCase. The first word is all lower case, and every later word starts with a capital followed by lower case.',
-    tests: [[['make it work'], 'makeItWork'], [['Flight mode'], 'flightMode'], [['hello'], 'hello']],
-    h: 'Split on spaces. Use <code>map((w, i) => ...)</code>: when <code>i === 0</code>, lower-case the word, otherwise capitalise it.',
-    sol: 'function toCamel(s) {\n  return s.split(\' \').map((w, i) => {\n    w = w.toLowerCase();\n    return i === 0 ? w : w[0].toUpperCase() + w.slice(1);\n  }).join(\'\');\n}' },
-
-  { id: 'longestUnique', lv: 3, t: 'Longest unique run', fn: 'longestUnique', d: 'Return the length of the longest stretch of <code>s</code> with no repeated characters.',
-    tests: [[['abcabcbb'], 3], [['bbbbb'], 1], [['pwwkew'], 3], [[''], 0]],
-    h: 'Sliding window: remember the last index of each character. When you see a repeat inside the window, move the window\'s start past it.',
-    sol: 'function longestUnique(s) {\n  const last = new Map();\n  let start = 0, best = 0;\n  for (let i = 0; i < s.length; i++) {\n    if (last.has(s[i]) && last.get(s[i]) >= start) start = last.get(s[i]) + 1;\n    last.set(s[i], i);\n    best = Math.max(best, i - start + 1);\n  }\n  return best;\n}' },
-  { id: 'mergeIntervals', lv: 3, t: 'Merge intervals', fn: 'mergeIntervals', d: 'Merge overlapping <code>[start, end]</code> intervals and return them sorted by start. Intervals that touch, like [1,4] and [4,5], count as overlapping.',
-    tests: [[[[[1, 3], [2, 6], [8, 10], [15, 18]]], [[1, 6], [8, 10], [15, 18]]], [[[[1, 4], [4, 5]]], [[1, 5]]], [[[[5, 6], [1, 2]]], [[1, 2], [5, 6]]], [[[]], []]],
-    h: 'Sort by start. Then for each interval, either stretch the last merged one or start a new one.',
-    sol: 'function mergeIntervals(list) {\n  const s = list.map(x => x.slice()).sort((a, b) => a[0] - b[0]);\n  const out = [];\n  for (const [a, b] of s) {\n    const last = out[out.length - 1];\n    if (last && a <= last[1]) last[1] = Math.max(last[1], b);\n    else out.push([a, b]);\n  }\n  return out;\n}' },
-  { id: 'primesUpTo', lv: 3, t: 'Prime sieve', fn: 'primesUpTo', d: 'Return all prime numbers from 2 to <code>n</code>, in order.',
-    tests: [[[20], [2, 3, 5, 7, 11, 13, 17, 19]], [[1], []], [[2], [2]], [[30], [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]]],
-    h: 'Sieve of Eratosthenes: mark every multiple of each prime as not prime, starting from its square.',
-    sol: 'function primesUpTo(n) {\n  const comp = new Array(n + 1).fill(false), out = [];\n  for (let i = 2; i <= n; i++) {\n    if (comp[i]) continue;\n    out.push(i);\n    for (let j = i * i; j <= n; j += i) comp[j] = true;\n  }\n  return out;\n}' },
-  { id: 'binarySearch', lv: 3, t: 'Binary search', fn: 'binarySearch', d: 'Return the index of <code>target</code> in the sorted array <code>arr</code>, or -1 if it isn\'t there. Aim for O(log n), not a linear scan.',
-    tests: [[[[1, 3, 5, 7, 9], 7], 3], [[[1, 3, 5], 4], -1], [[[], 1], -1], [[[2, 4, 6, 8, 10, 12], 2], 0]],
-    h: 'Keep <code>lo</code> and <code>hi</code>. Check the middle item, then throw away the half that can\'t contain the target.',
-    sol: 'function binarySearch(arr, target) {\n  let lo = 0, hi = arr.length - 1;\n  while (lo <= hi) {\n    const mid = (lo + hi) >> 1;\n    if (arr[mid] === target) return mid;\n    if (arr[mid] < target) lo = mid + 1;\n    else hi = mid - 1;\n  }\n  return -1;\n}' },
-  { id: 'permutations', lv: 3, t: 'Permutations', fn: 'permutations', d: 'Return every ordering of the letters in <code>s</code> (all letters are different), sorted alphabetically.',
-    tests: [[['abc'], ['abc', 'acb', 'bac', 'bca', 'cab', 'cba']], [['a'], ['a']], [['ab'], ['ab', 'ba']]],
-    h: 'Recursion: for each letter, put it first and add every permutation of the remaining letters. Then <code>sort()</code>.',
-    sol: 'function permutations(s) {\n  if (s.length <= 1) return [s];\n  const out = [];\n  for (let i = 0; i < s.length; i++) {\n    for (const p of permutations(s.slice(0, i) + s.slice(i + 1))) out.push(s[i] + p);\n  }\n  return out.sort();\n}' },
-  { id: 'spiral', lv: 3, t: 'Spiral', fn: 'spiral', d: 'Return the items of a grid (an array of rows) in clockwise spiral order, starting at the top left.',
-    tests: [[[[[1, 2, 3], [4, 5, 6], [7, 8, 9]]], [1, 2, 3, 6, 9, 8, 7, 4, 5]], [[[[1, 2], [3, 4]]], [1, 2, 4, 3]], [[[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]], [1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]], [[[]], []]],
-    h: 'Track four edges: top, bottom, left, right. Walk along each one, then move it inwards. Stop when the edges cross.',
-    sol: 'function spiral(g) {\n  const out = [];\n  if (!g.length) return out;\n  let t = 0, b = g.length - 1, l = 0, r = g[0].length - 1;\n  while (t <= b && l <= r) {\n    for (let c = l; c <= r; c++) out.push(g[t][c]);\n    t++;\n    for (let i = t; i <= b; i++) out.push(g[i][r]);\n    r--;\n    if (t <= b) { for (let c = r; c >= l; c--) out.push(g[b][c]); b--; }\n    if (l <= r) { for (let i = b; i >= t; i--) out.push(g[i][l]); l++; }\n  }\n  return out;\n}' },
-  { id: 'deepEqual', lv: 3, t: 'Deep equal', fn: 'deepEqual', d: 'Return <code>true</code> if <code>a</code> and <code>b</code> hold the same data: the same primitives, or arrays and objects with equal contents at every level. Key order doesn\'t matter.',
-    tests: [[[{ a: [1, 2] }, { a: [1, 2] }], true], [[{ a: 1 }, { a: '1' }], false], [[[1, [2, 3]], [1, [2, 3]]], true], [[null, {}], false], [[{ a: 1, b: 2 }, { b: 2, a: 1 }], true], [[{ a: 1 }, { a: 1, b: 2 }], false]],
-    h: 'If <code>a === b</code>, it\'s true. If either is not an object, or is <code>null</code>, it\'s false. Otherwise compare the key counts, then recurse on every key.',
-    sol: 'function deepEqual(a, b) {\n  if (a === b) return true;\n  if (typeof a !== \'object\' || typeof b !== \'object\' || !a || !b) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  const ka = Object.keys(a), kb = Object.keys(b);\n  if (ka.length !== kb.length) return false;\n  return ka.every(k => k in b && deepEqual(a[k], b[k]));\n}' },
-  { id: 'minCoins', lv: 3, t: 'Fewest coins', fn: 'minCoins', d: 'Return the fewest coins from <code>coins</code> (unlimited of each) that add up to <code>amount</code>, or -1 if it can\'t be done. Watch out: always taking the biggest coin doesn\'t always work.',
-    tests: [[[[1, 2, 5], 11], 3], [[[2], 3], -1], [[[1], 0], 0], [[[1, 3, 4], 6], 2]],
-    h: 'Dynamic programming: <code>best[x]</code> is the fewest coins for amount x. <code>best[x] = 1 + min(best[x - coin])</code> over every coin.',
-    sol: 'function minCoins(coins, amount) {\n  const best = new Array(amount + 1).fill(Infinity);\n  best[0] = 0;\n  for (let x = 1; x <= amount; x++) {\n    for (const c of coins) if (c <= x) best[x] = Math.min(best[x], best[x - c] + 1);\n  }\n  return best[amount] === Infinity ? -1 : best[amount];\n}' }
-];
-for (const c of CH) c.s = c.s || `function ${c.fn}(${c.sol.match(/\(([^)]*)\)/)[1]}) {\n  \n}`;
-const LV = ['', 'Easy', 'Medium', 'Hard'];
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const J = v => v === undefined ? 'undefined' : JSON.stringify(v);
-const call = (c, args) => `${c.fn}(${args.map(J).join(', ')})`;
-let cp = S.get('code', { solved: {}, src: {} }), chCur = null, runner = null, armed = {};
-const WORKER = URL.createObjectURL(new Blob([`
-const J = v => v === undefined ? 'undefined' : typeof v === 'function' ? '[function]' : JSON.stringify(v);
-function eq(a, b) {
-  if (a === b) return true;
-  if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return Number.isNaN(a) && Number.isNaN(b);
-  if (Array.isArray(a) !== Array.isArray(b)) return false;
-  const ka = Object.keys(a), kb = Object.keys(b);
-  return ka.length === kb.length && ka.every(k => Object.prototype.hasOwnProperty.call(b, k) && eq(a[k], b[k]));
-}
-onmessage = e => {
-  const { code, fn, tests } = e.data, logs = [];
-  const log = (...a) => { if (logs.length < 200) logs.push(a.map(x => typeof x === 'string' ? x : J(x)).join(' ')); };
-  const con = { log, info: log, warn: log, error: log };
-  let f;
-  try { f = new Function('console', code + '\\n;return typeof ' + fn + ' === "function" ? ' + fn + ' : undefined;')(con); }
-  catch (err) { postMessage({ error: err.name + ': ' + err.message, logs }); return; }
-  if (typeof f !== 'function') { postMessage({ error: 'No function called ' + fn + ' was found. Keep the name from the starter code.', logs }); return; }
-  const res = tests.map(([args, exp]) => {
-    try { const got = f(...JSON.parse(JSON.stringify(args))); return { ok: eq(got, exp), got: J(got) }; }
-    catch (err) { return { ok: false, got: err.name + ': ' + err.message }; }
-  });
-  postMessage({ res, logs });
-};`], { type: 'text/javascript' }));
-function arm(k, msg) { if (Date.now() - (armed[k] || 0) < 2500) { armed[k] = 0; return true; } armed[k] = Date.now(); $('ce-msg').textContent = msg; return false; }
-function nextUnsolved(after) {
-  const i = after ? CH.findIndex(c => c.id === after) : -1;
-  for (let k = 1; k <= CH.length; k++) { const c = CH[(i + k) % CH.length]; if (!cp.solved[c.id]) return c; }
-  return null;
-}
-function chList() {
-  const n = CH.filter(c => cp.solved[c.id]).length, nx = nextUnsolved();
-  $('cl-prog').textContent = `${n} of ${CH.length} solved`; $('cl-bar').style.width = (n / CH.length * 100) + '%';
-  $('cl-next').hidden = !nx; if (nx) { $('cl-next').href = '#c-' + nx.id; $('cl-next').textContent = (n ? 'Next: ' : 'Start: ') + nx.t; }
-  $('cl-list').innerHTML = [1, 2, 3].map(l => `<h3 class="lvh">${LV[l]}</h3><ul class="chs">` + CH.filter(c => c.lv === l).map(c =>
-    `<li><a href="#c-${c.id}" class="${cp.solved[c.id] ? 'ok' : ''}"><span class="dot"></span><span><b>${esc(c.t)}</b><small class="mono">${esc(c.fn)}()</small></span></a></li>`).join('') + '</ul>').join('');
-  $('code-meta').textContent = n + '/' + CH.length;
-}
-function chOpen(id) {
-  const c = CH.find(x => x.id === id);
-  if (!c) { location.hash = '#code'; return; }
-  chCur = c; armed = {};
-  $('cl').hidden = true; $('ce').hidden = false;
-  $('code-back').href = '#code'; $('code-title').textContent = c.t;
-  $('code-meta').textContent = (CH.indexOf(c) + 1) + '/' + CH.length;
-  $('ce-lv').textContent = LV[c.lv] + (cp.solved[c.id] ? ' · solved' : '');
-  $('ce-desc').innerHTML = c.d;
-  $('ce-ex').innerHTML = c.tests.slice(0, 2).map(([a, e]) => `<code>${esc(call(c, a))}  →  ${esc(J(e))}</code>`).join('');
-  $('ce-src').value = cp.src[c.id] ?? c.s;
-  $('ce-out').innerHTML = ''; $('ce-msg').textContent = '';
-  $('ce-hint').hidden = true; $('ce-hint').innerHTML = c.h;
-  $('ce-sol').hidden = true; $('ce-sol').textContent = c.sol;
-}
-function chShow(r) {
-  const c = chCur; if (!c) return;
-  let h = '';
-  if (r.error) h += `<div class="err-box">${esc(r.error)}</div>`;
-  if (r.res) {
-    const n = r.res.filter(x => x.ok).length, all = n === r.res.length;
-    h += `<p class="sum ${all ? 'pass' : 'fail'}">${all ? 'All tests pass' : `${n} of ${r.res.length} tests pass`}</p>`;
-    h += '<ul class="res">' + r.res.map((x, i) => {
-      const [a, e] = c.tests[i];
-      return `<li class="${x.ok ? 'pass' : 'fail'}"><code>${esc(call(c, a))}</code><span>expected <code>${esc(J(e))}</code>${x.ok ? '' : `, got <code>${esc(x.got)}</code>`}</span></li>`;
-    }).join('') + '</ul>';
-    if (all) {
-      if (!cp.solved[c.id]) { cp.solved[c.id] = true; S.set('code', cp); beep(660, .12); setTimeout(() => beep(990, .2), 130); }
-      $('ce-lv').textContent = LV[c.lv] + ' · solved';
-      const nx = nextUnsolved(c.id);
-      h += nx ? `<a class="btn acc" href="#c-${nx.id}">Next: ${esc(nx.t)}</a>` : '<p class="sum pass">You solved all of them.</p>';
-    }
-  }
-  if (r.logs && r.logs.length) h += `<p class="lbl">Console</p><pre class="logs">${esc(r.logs.join('\n'))}</pre>`;
-  $('ce-out').innerHTML = h;
-}
-function chRun() {
-  const c = chCur; if (!c) return;
-  const code = $('ce-src').value;
-  if (runner) runner.terminate();
-  const w = runner = new Worker(WORKER);
-  $('ce-out').innerHTML = '<p class="note">Running</p>';
-  const stop = () => { clearTimeout(to); w.terminate(); if (runner === w) runner = null; };
-  const to = setTimeout(() => { stop(); chShow({ error: 'Stopped after 3 seconds. Is there a loop that never ends, or a recursion that is too slow?' }); }, 3000);
-  w.onmessage = e => { stop(); chShow(e.data); $('ce-out').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
-  w.onerror = e => { e.preventDefault(); stop(); chShow({ error: e.message || 'Something went wrong running your code.' }); };
-  w.postMessage({ code, fn: c.fn, tests: c.tests });
-}
-const ta = $('ce-src');
-function ins(t, back = 0) {
-  ta.setRangeText(t, ta.selectionStart, ta.selectionEnd, 'end');
-  if (back) ta.selectionStart = ta.selectionEnd = ta.selectionEnd - back;
-  ta.dispatchEvent(new Event('input'));
-}
-ta.addEventListener('input', () => { if (chCur) { cp.src[chCur.id] = ta.value; S.set('code', cp); } });
-ta.addEventListener('keydown', e => {
-  e.stopPropagation();
-  if (e.key === 'Tab') { e.preventDefault(); ins('  '); }
-  else if (e.key === 'Enter' && !e.isComposing && !e.shiftKey) {
-    if (e.ctrlKey || e.metaKey) { e.preventDefault(); return chRun(); }
-    const s = ta.selectionStart, line = ta.value.slice(ta.value.lastIndexOf('\n', s - 1) + 1, s);
-    e.preventDefault(); ins('\n' + line.match(/^\s*/)[0] + (/[{[(]\s*$/.test(line) ? '  ' : ''));
-  }
-});
-const KEYS = [['Tab', '  '], ['{ }', '{}', 1], ['( )', '()', 1], ['[ ]', '[]', 1], [';', ';'], ['=', ' = '], ['=>', ' => '], ['===', ' === '], ["' '", "''", 1], ['<', ' < '], ['>', ' > '], ['+', ' + '], ['-', ' - '], ['*', ' * '], ['/', ' / '], ['%', ' % '], ['!', '!'], ['&&', ' && '], ['||', ' || '], ['.', '.'], [',', ', '], ['return', 'return '], ['const', 'const '], ['let', 'let '], ['for', 'for (let i = 0; i < ; i++) {}', 10], ['if', 'if () {}', 4]];
-$('ce-keys').innerHTML = KEYS.map(([l], i) => `<button data-k="${i}" class="mono" aria-label="Insert ${esc(l)}">${esc(l)}</button>`).join('');
-const doKey = b => { const [, t, back] = KEYS[+b.dataset.k]; ins(t, back || 0); };
-$('ce-keys').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b) { e.preventDefault(); doKey(b); } });
-$('ce-keys').addEventListener('click', e => { const b = e.target.closest('button'); if (b && e.detail === 0) doKey(b); });
-$('ce-run').onclick = chRun;
-$('ce-hintb').onclick = () => { $('ce-hint').hidden = !$('ce-hint').hidden; };
-$('ce-reset').onclick = () => { if (!arm('reset', 'Tap Reset again to go back to the starter code.')) return; ta.value = chCur.s; delete cp.src[chCur.id]; S.set('code', cp); $('ce-out').innerHTML = ''; $('ce-msg').textContent = 'Starter code restored.'; };
-$('ce-solb').onclick = () => {
-  if (!$('ce-sol').hidden) { $('ce-sol').hidden = true; return; }
-  if (!arm('sol', 'Tap Answer again to see one solution. Give it a real try first.')) return;
-  $('ce-sol').hidden = false; $('ce-msg').textContent = 'One way to solve it. Type it yourself to make it stick.';
-};
-const CD = {
-  enter(arg) {
-    if (arg) return chOpen(arg);
-    chCur = null; $('cl').hidden = false; $('ce').hidden = true;
-    $('code-back').href = '#'; $('code-title').textContent = 'Code challenges'; chList();
-  },
-  leave() { if (runner) { runner.terminate(); runner = null; } chCur = null; },
-  key() {}
-};
-
-/* ---------- router ---------- */
-const G = { sudoku: SD, pace: PB, dodge: DG, words: WS, stretch: ST, code: CD };
-let cur = null;
-function bests() {
-  const sb = S.get('sdbest', {});
-  $('b-sudoku').textContent = sb.easy || sb.medium || sb.hard ? 'Best ' + fmt(sb.hard || sb.medium || sb.easy) : '';
-  const p = S.get('pbbest', 0); $('b-pace').textContent = p ? 'Best ' + p : '';
-  const d = S.get('dgbest', 0); $('b-dodge').textContent = d ? 'Best ' + d : '';
-  $('b-words').textContent = wsStats.best ? 'Streak ' + wsStats.best : '';
-  $('b-stretch').textContent = fmt(MOVES.reduce((a, m) => a + m[1], 0));
-  const cs = CH.filter(c => cp.solved[c.id]).length; $('b-code').textContent = cs ? cs + '/' + CH.length : '';
-}
-function route() {
-  const h = location.hash.slice(1);
-  let next = G[h] ? h : null, arg = null;
-  if (h.startsWith('c-')) { next = 'code'; arg = h.slice(2); }
-  if (cur && cur !== next) G[cur].leave();
-  $('home').hidden = !!next;
-  for (const k in G) $(k).hidden = k !== next;
-  cur = next;
-  if (next) G[next].enter(arg); else bests();
-  window.scrollTo(0, 0);
-}
-addEventListener('hashchange', route);
-addEventListener('keydown', e => {
-  if (e.key === 'Escape' && cur) { location.hash = cur === 'code' && chCur ? 'code' : ''; return; }
-  if (e.key.startsWith('Arrow') || e.key === 'a' || e.key === 'd') keys[e.key] = true;
-  if (cur && !e.metaKey && !e.ctrlKey && !e.altKey) G[cur].key(e);
-});
-addEventListener('keyup', e => { keys[e.key] = false; });
-document.addEventListener('visibilitychange', () => { if (document.hidden && cur === 'dodge') dgPause(); if (document.hidden && sd) sdSave(); });
-route();
-
-/* ---------- offline + install ---------- */
-const stEl = $('status');
-if (location.protocol === 'file:') stEl.textContent = 'Opened as a file. Host it once to install it.';
-else if ('serviceWorker' in navigator) {
-  // When a new version takes over, reload straight away if on the home screen.
-  const hadCtl = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadCtl && !cur) location.reload(); });
-  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)
-    .then(() => { stEl.textContent = 'Ready offline. Works with no signal.'; stEl.classList.add('ok'); })
-    .catch(() => { stEl.textContent = 'Offline mode not available in this browser'; });
-} else stEl.textContent = 'Offline mode not available in this browser';
-const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-let deferred = null;
-addEventListener('beforeinstallprompt', e => {
-  e.preventDefault(); deferred = e;
-  $('inst').innerHTML = '<button class="install" id="inst-btn">Install app</button>';
-  $('inst-btn').onclick = async () => { deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; $('inst').innerHTML = ''; };
-});
-if (!standalone && /iPhone|iPad|iPod/.test(navigator.userAgent)) $('inst').innerHTML = '<p class="ihint">To install: tap Share, then Add to Home Screen.</p>';
-}
-</script>
+<script src="js/core.js"></script>
+<script src="js/sudoku.js"></script>
+<script src="js/pace.js"></script>
+<script src="js/dodge.js"></script>
+<script src="js/words.js"></script>
+<script src="js/stretch.js"></script>
+<script src="js/code.js"></script>
+<script src="js/syntax.js"></script>
+<script src="js/tactics.js"></script>
+<script src="js/bugs.js"></script>
+<script src="js/dutch.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

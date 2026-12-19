@@ -1,6 +1,9 @@
 // Bump VERSION whenever any file changes so phones pick up the new copy.
-const VERSION = 'flight-mode-v2';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
+const VERSION = 'flight-mode-v3';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png',
+  './css/app.css',
+  ...['core', 'sudoku', 'pace', 'dodge', 'words', 'stretch', 'code', 'syntax', 'tactics', 'bugs', 'dutch', 'main'].map(f => './js/' + f + '.js'),
+  './vendor/chess.js', './data/puzzles.json', './data/bugs.json', './data/dutch.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
@@ -22,6 +25,6 @@ self.addEventListener('fetch', e => {
         caches.open(VERSION).then(c => c.put(e.request, copy));
       }
       return res;
-    }).catch(() => caches.match('./index.html')))
+    }).catch(() => e.request.mode === 'navigate' ? caches.match('./index.html') : Response.error()))
   );
 });
