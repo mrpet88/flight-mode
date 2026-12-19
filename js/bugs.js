@@ -55,7 +55,8 @@ const BH = (() => {
     const q = Q[round[idx]], lines = q.code.split('\n');
     answered = false;
     $('bh-score').textContent = score;
-    $('bh-q').textContent = `${idx + 1}/${round.length} · ${CAT[q.c]}`;
+    // The bug type stays hidden until the answer, so it gives nothing away.
+    $('bh-q').textContent = `${idx + 1}/${round.length}`;
     $('bh-why').hidden = true; $('bh-next').hidden = true;
     const isLine = q.k === 'line';
     $('bh-ask').innerHTML = isLine ? `${esc(q.g)} <span class="mute">Tap the buggy line.</span>` : 'What does this print?';
@@ -101,6 +102,7 @@ const BH = (() => {
         else if (b.dataset.o === choice) b.classList.add('wrong');
       });
     }
+    $('bh-q').textContent = `${idx + 1}/${round.length} · ${CAT[q.c]}`;
     score += pts; if (ok) right++;
     $('bh-score').textContent = score;
     beep(ok ? 880 : 220, ok ? .12 : .25);
